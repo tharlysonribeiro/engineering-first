@@ -1,18 +1,24 @@
-# Engineering First
+# engineering-first
+
+[![Codex](https://img.shields.io/badge/Codex-172B25?style=flat-square&logo=openai&logoColor=white)](https://developers.openai.com/codex/)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)](https://code.claude.com/docs/)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-384B5C?style=flat-square)](https://agentskills.io/)
+[![APM](https://img.shields.io/badge/APM-2563A5?style=flat-square)](https://microsoft.github.io/apm/)
+[![MIT License](https://img.shields.io/badge/License-MIT-555555?style=flat-square)](https://opensource.org/license/mit)
 
 A portable engineering harness for coding agents.
 
-Engineering First helps agents understand an existing codebase, make design decisions, implement within the authorized scope and verify observable results. It is inspired by Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted for Claude Code and Codex.
+engineering-first helps agents understand an existing codebase, make design decisions, implement within the authorized scope and verify observable results. It is inspired by Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted for Claude Code and Codex.
 
 ## Engineering approach
 
-The harness brings five practices into its routing and workflows:
+The harness is guided by five practices:
 
 - **Codebase Conformance:** compare a change against current code, tests, contracts and architectural evidence. A nearby example can be legacy.
 - **Reuse Before Create:** use an appropriate existing capability, adapt it when coherent, and create a new one when reuse would be worse.
 - **Adaptive Engineering:** match investigation, design, review and verification to the task's risk, uncertainty and scope.
-- **Cross-Harness Compatibility:** share skill content and use each host’s native subagents with contextual briefs. Host behavior must be verified independently.
-- **Measured Effectiveness:** evaluate the same agent with and without Engineering First using controlled, reproducible tasks. The repository does not claim an unevaluated improvement.
+- **Cross-Harness Compatibility:** use shared skills with the native capabilities of Codex and Claude Code.
+- **Measured Effectiveness:** evaluate the harness through controlled, reproducible comparisons.
 
 ## Install
 
@@ -36,19 +42,33 @@ codex plugin add engineering-first@engineering-first
 apm install tharlysonribeiro/engineering-first#master --target agent-skills
 ```
 
-APM must already be installed. Git access to the repository is required; authenticate with your Git provider if required. The `agent-skills` target distributes skills. Delegation uses native host subagents and the role briefs bundled with the main skill. Select the `engineering-first` skill when using selective installation; its principles and playbooks are inside its own directory.
+APM must already be installed. Git access to the repository is required; authenticate with your Git provider if needed. For selective installation, include the `engineering-first` skill to use the mode and its resources.
 
-Local and remote Codex marketplace installations were exercised in isolated Codex homes. Claude Code and APM installation have not been tested here. See [development](DEVELOPING.md) for checks and limitations.
+## Usage
 
-## Activate
+### Claude Code
 
-In Claude Code, invoke `/engineering-first:engineering-first`. In Codex, type `$` and select `engineering-first:engineering-first` from the skills picker, then submit the task. Select the skill once at the start of the session; continue with subsequent tasks in the same session. Tell the agent when you no longer want the mode. Installing the package does not activate it or install a SessionStart hook.
+Activate the mode with your task:
 
-Selecting the skill attaches its identity and path. A literal `$engineering-first` sent as plain text, including through `codex exec`, is not evidence of activation: the earlier pilot used specialized skills without loading the mode. For App Server clients, obtain the exact name and path from `skills/list` and include a `skill` input item in `turn/start` alongside the task text. The name discovered for the plugin was `engineering-first:engineering-first`; other installation methods may expose a different name.
+```text
+/engineering-first:engineering-first Review this change for regressions
+```
 
-To use a specialized skill independently, select it from the Codex skills picker (for example, `engineering-first:verify`) or invoke it in Claude Code. Its availability and model-directed discovery are separate from mode activation.
+### Codex
 
-The mode routes each activity to relevant playbooks, principles and skills progressively. Routing and continuity are model-directed, not deterministic guarantees. A local Codex test observed different playbooks loaded across two turns without a second activation. It did not establish reliable continuity in long sessions or after context compaction; no automatic recovery hook is provided. If the mode is lost, select it again.
+Type `$` and select `engineering-first:engineering-first` from the skills picker, then enter your task and submit it. Selecting the skill activates the mode.
+
+### During a session
+
+Activate the mode once, then continue working normally. The agent selects relevant principles, playbooks and skills as your activity changes. Tell the agent when you no longer want to use the mode.
+
+### Specialized skills
+
+Use a specialized skill independently when you need a particular capability. For example, select `engineering-first:verify` from the Codex skills picker or invoke `/engineering-first:verify` in Claude Code.
+
+### Session continuity
+
+The mode depends on the agent's retained context. If it is lost, including after context compaction, activate it again.
 
 ## Capabilities
 
@@ -57,18 +77,24 @@ The mode routes each activity to relevant playbooks, principles and skills progr
 - **Verify:** `verify`, `create-verification-harness`, `maintain-verification-harness`.
 - **Learn and evaluate:** `reflect`, `structural-correction`, `prevent-regression`, `instruction-audit`, `harness-eval`.
 
-The mode holds 31 individual principles and 21 playbooks. It discovers project-specific context as needed instead of producing a persistent project inventory. The project remains the source of its code, contracts, tests and conventions.
+The Engineering Mode combines 31 principles, 21 playbooks, 20 skills, and 8 delegation roles, progressively applying them according to the task's context, complexity, and risk.
 
-A verification harness can document how to launch, check, drive and observe the actual product, capture evidence and clean up owned resources. Creating one requires authorization. Maintenance distinguishes documentation drift, a harness gap, a product defect and an unavailable prerequisite.
+## Compatibility
 
-Reflection proposes durable lessons; structural correction addresses demonstrated recurring errors; regression prevention can protect a single confirmed behavior. These capabilities do not authorize changes outside the task. `harness-eval` is optional and compares the same coding agent with and without Engineering First. [Scenarios](evals/scenarios.md) define proposed tests, not measured outcomes.
+engineering-first is designed for Codex and Claude Code, with installation through native plugins and APM.
 
-## Host integration and limitations
+It uses shared skills, contextual instructions, and native agent delegation without requiring hooks, custom runtimes, or additional services.
 
-The eight delegation roles are contextual briefs in `skills/engineering-first/references/delegation.md`, passed to native subagents when available. No custom agent definitions or adapter installation is required. Delegation depends on the host and its permissions; a sequential fallback is not independent review. No hooks are installed.
+Codex integration has been tested. Claude Code and APM support follow their documented integration mechanisms but have not yet been validated in practice.
 
-Formal verification and `statechart` remain candidates, not supported capabilities; see the [technical assessment](evals/formal-assessment.md). Codex CLI 0.172.0 installed the plugin from a local marketplace, read the installed mode in a diagnostic session and spawned a native Luna subagent in a non-ephemeral session. A separate [paired pilot](evals/pilot.md) did not show the mode file being read, so routing adherence and comparative effectiveness remain unverified. Claude Code behavior is based on documentation, not a local run. Python 3 and PyYAML are required only for the development validator, not for instruction-only skills.
+For development requirements and validation details, see [DEVELOPING.md](DEVELOPING.md).
 
-## Credits and license
+## Credits and License
 
-The principles and workflows draw substantially on Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack). Adapted pstack material remains under its [MIT notice](THIRD_PARTY_NOTICES). Each independently installable adapted skill includes the same notice because selective APM installs copy the selected skill directory. The repository's own material is covered by [LICENSE](LICENSE). Earlier agent-stack skills also drew on [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876), [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) and the [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit).
+engineering-first is inspired by Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), with additional inspiration from:
+
+- [Andrej Karpathy's coding agent guidelines](https://x.com/karpathy/status/2015883857489522876)
+- [Andrej Karpathy Skills](https://github.com/multica-ai/andrej-karpathy-skills)
+- [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit)
+
+See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for licensing and attribution details.

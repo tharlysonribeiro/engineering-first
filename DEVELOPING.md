@@ -2,6 +2,8 @@
 
 Skills are in `skills/<name>/SKILL.md`. The explicit mode owns its progressive principles and playbooks so a selective installation can include them. The mode supplies role briefs to native host subagents; there are no host-specific agent copies. No startup hook activates the mode.
 
+For Codex App Server clients, use `skills/list` to obtain the mode skill name and path, then include a structured `skill` input item alongside the task in `turn/start`. Plain text alone does not guarantee activation.
+
 Run structural checks with Python 3 and PyYAML:
 
 ```sh
