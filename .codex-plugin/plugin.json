@@ -1,6 +1,6 @@
 {
-  "name": "agent-stack",
+  "name": "engineering-first",
   "version": "0.1.0",
-  "description": "Reusable skills and session guidance for Codex.",
+  "description": "A portable engineering harness for coding agents.",
   "skills": "./skills/"
 }

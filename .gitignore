@@ -8,3 +8,6 @@ build/
 /.codex/hooks/
 /.codex/hooks.json
 /.codex/apm-hooks.json
+
+__pycache__/
+*.pyc

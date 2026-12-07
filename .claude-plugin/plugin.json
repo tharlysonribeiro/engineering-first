@@ -1,24 +1,9 @@
 {
-  "name": "agent-stack",
-  "description": "Reusable skills and session guidance for Claude Code.",
+  "name": "engineering-first",
+  "description": "A portable engineering harness for coding agents.",
   "version": "0.1.0",
   "author": {
     "name": "Tharlyson Ribeiro"
   },
-  "license": "MIT",
-  "keywords": [
-    "skills",
-    "hooks",
-    "agents",
-    "workflow"
-  ],
-  "skills": [
-    "./skills/karpathy-guidelines",
-    "./skills/coding-guidelines",
-    "./skills/code-quality",
-    "./skills/decode",
-    "./skills/blast-radius",
-    "./skills/safeguard",
-    "./skills/unslop"
-  ]
+  "license": "MIT"
 }

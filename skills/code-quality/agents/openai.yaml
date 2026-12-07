@@ -1,7 +1,0 @@
-interface:
-  display_name: "Code Quality"
-  short_description: "Deep review of code structure and maintainability"
-  default_prompt: "Use $code-quality to review the current changes for structural problems and meaningful simplifications."
-
-policy:
-  allow_implicit_invocation: false

@@ -1,117 +1,74 @@
-# Agent Stack
+# Engineering First
 
-A personal plugin for Claude Code and Codex, with engineering guidelines and a session hook.
+A portable engineering harness for coding agents.
 
-Use [`coding-guidelines`](skills/coding-guidelines/SKILL.md) for everyday engineering. [`karpathy-guidelines`](skills/karpathy-guidelines/SKILL.md) is available on explicit request. The `SessionStart` hook adds a short set of coding defaults to new sessions and requires Python 3.
+Engineering First helps agents understand an existing codebase, make design decisions, implement within the authorized scope and verify observable results. It is inspired by Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack), adapted for Claude Code and Codex.
 
-## Why these skills exist
+## Engineering approach
 
-Coding agents need clear expectations, context from the codebase, and checks that show a change works. Agent Stack brings these practices together as small skills you can invoke when a task calls for them.
+The harness brings five practices into its routing and workflows:
 
-The SessionStart hook supplies concise coding defaults. For deeper guidance, choose a skill explicitly. In Codex, invoke it with `$skill-name`; in Claude Code, use `/agent-stack:skill-name`.
+- **Codebase Conformance:** compare a change against current code, tests, contracts and architectural evidence. A nearby example can be legacy.
+- **Reuse Before Create:** use an appropriate existing capability, adapt it when coherent, and create a new one when reuse would be worse.
+- **Adaptive Engineering:** match investigation, design, review and verification to the task's risk, uncertainty and scope.
+- **Cross-Harness Compatibility:** share skill content and use each host’s native subagents with contextual briefs. Host behavior must be verified independently.
+- **Measured Effectiveness:** evaluate the same agent with and without Engineering First using controlled, reproducible tasks. The repository does not claim an unevaluated improvement.
 
-### Make focused changes
+## Install
 
-Use [coding-guidelines](skills/coding-guidelines/SKILL.md) to choose a simple design, keep changes scoped, and verify behavior. Its Easier To Change (ETC) principle favors designs where likely changes stay local without adding flexibility for imagined futures. Use [karpathy-guidelines](skills/karpathy-guidelines/SKILL.md) when you want to apply the original Karpathy Guidelines.
-
-```text
-$coding-guidelines implement the order filter and verify it
-$karpathy-guidelines review this refactor
-```
-
-### Review code quality
-
-Use [code-quality](skills/code-quality/SKILL.md) for a deep review of structural complexity, abstractions, and maintainability.
+### Claude Code plugin
 
 ```text
-$code-quality review these changes for structural problems and meaningful simplifications
+/plugin marketplace add tharlysonribeiro/engineering-first
+/plugin install engineering-first@engineering-first
 ```
 
-### Understand before changing
-
-Use [decode](skills/decode/SKILL.md) to explore how a subsystem works and, when relevant, investigate the record behind its design. Use [blast-radius](skills/blast-radius/SKILL.md) to check what a proposed change could affect beyond the diff.
-
-```text
-$decode how does authentication work and why was it designed this way?
-$blast-radius what could this API change break?
-```
-
-### Prevent recurring mistakes
-
-Use [safeguard](skills/safeguard/SKILL.md) to investigate a recurring error and add a proportionate protection, such as a test or a configuration check.
-
-```text
-$safeguard prevent skills from being omitted from the plugin manifest
-```
-
-### Write clearly
-
-Use [unslop](skills/unslop/SKILL.md) to remove generic AI-sounding language while preserving the author's meaning, language, and voice.
-
-```text
-$unslop make this PR description clear and natural
-```
-
-## Reference
-
-All skills are explicitly invoked.
-
-- **[coding-guidelines](skills/coding-guidelines/SKILL.md)**: Practical guidance for design, focused changes, tests, verification, and ETC (Easier To Change).
-- **[code-quality](skills/code-quality/SKILL.md)**: Deep review of structural complexity and maintainability.
-- **[karpathy-guidelines](skills/karpathy-guidelines/SKILL.md)**: The original behavioral guidelines for reducing coding mistakes.
-- **[decode](skills/decode/SKILL.md)**: Explain how code works and investigate the reasons behind its design.
-- **[blast-radius](skills/blast-radius/SKILL.md)**: Investigate downstream risks and verify the assumptions behind a change.
-- **[safeguard](skills/safeguard/SKILL.md)**: Prevent a recurring error with a verifiable protection.
-- **[unslop](skills/unslop/SKILL.md)**: Revise writing while preserving meaning and voice.
-
-## Install the plugin
-
-### Claude Code
-
-```text
-/plugin marketplace add tharlysonribeiro/agent-stack
-/plugin install agent-stack@agent-stack
-```
-
-### Codex
+### Codex plugin
 
 ```bash
-codex plugin marketplace add tharlysonribeiro/agent-stack
-codex plugin add agent-stack@agent-stack
+codex plugin marketplace add tharlysonribeiro/engineering-first
+codex plugin add engineering-first@engineering-first
 ```
 
-Alternatively, install **Agent Stack** from Codex's Plugins directory after adding the marketplace. Review and trust the `SessionStart` hook when prompted.
-
-For local development, use the repository path instead of `tharlysonribeiro/agent-stack`.
-
-## Install skills with APM
-
-The APM package includes the skills. The session hook is provided by the plugin.
+### APM skills
 
 ```bash
-apm install tharlysonribeiro/agent-stack#master --target agent-skills
+apm install tharlysonribeiro/engineering-first#master --target agent-skills
 ```
 
-This installs the latest version from the `master` branch.
+APM must already be installed. Git access to the repository is required; authenticate with your Git provider if required. The `agent-skills` target distributes skills. Delegation uses native host subagents and the role briefs bundled with the main skill. Select the `engineering-first` skill when using selective installation; its principles and playbooks are inside its own directory.
 
-MCP setup lives in [Agent MCP](https://github.com/tharlysonribeiro/agent-mcp).
+A local Codex marketplace installation was exercised in an isolated Codex home. Remote installation, Claude Code and APM installation have not been tested here. See [development](DEVELOPING.md) for checks and limitations.
 
-## Project instructions
+## Activate
 
-`AGENTS.md` contains shared guidance for work inside this repository. `CLAUDE.md` imports it for Claude Code. Installing the plugin does not copy either file into consuming projects.
+In Claude Code, invoke `/engineering-first:engineering-first`. In Codex, type `$` and select `engineering-first:engineering-first` from the skills picker, then submit the task. Select the skill once at the start of the session; continue with subsequent tasks in the same session. Tell the agent when you no longer want the mode. Installing the package does not activate it or install a SessionStart hook.
 
-See [DEVELOPING.md](DEVELOPING.md) for project organization and local validation commands.
+Selecting the skill attaches its identity and path. A literal `$engineering-first` sent as plain text, including through `codex exec`, is not evidence of activation: the earlier pilot used specialized skills without loading the mode. For App Server clients, obtain the exact name and path from `skills/list` and include a `skill` input item in `turn/start` alongside the task text. The name discovered for the plugin was `engineering-first:engineering-first`; other installation methods may expose a different name.
 
-## Acknowledgements
+To use a specialized skill independently, select it from the Codex skills picker (for example, `engineering-first:verify`) or invoke it in Claude Code. Its availability and model-directed discovery are separate from mode activation.
 
-The skills and guidelines draw inspiration from Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack). Thank you to Lauren for sharing this work:
+The mode routes each activity to relevant playbooks, principles and skills progressively. Routing and continuity are model-directed, not deterministic guarantees. A local Codex test observed different playbooks loaded across two turns without a second activation. It did not establish reliable continuity in long sessions or after context compaction; no automatic recovery hook is provided. If the mode is lost, select it again.
 
-- `decode` draws on [how](https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md), [why](https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md), and [teach](https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md).
-- `blast-radius` draws on [blast-radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md).
-- `safeguard` draws on [correct](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md).
-- `unslop` draws on [unslop](https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md).
-- `coding-guidelines` draws on [attack-the-premise](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md).
-- `code-quality` is inspired by [thermo-nuclear-code-quality-review](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md) from the Cursor Team Kit.
+## Capabilities
 
+- **Understand and design:** `codebase-exploration`, `codebase-conformance`, `investigate`, `architect`, `design-exploration`, `impact-analysis`.
+- **Review and communicate:** `code-review`, `adversarial-review`, `comment-review`, `writing-quality`, `benchmark-review`.
+- **Verify:** `verify`, `create-verification-harness`, `maintain-verification-harness`.
+- **Learn and evaluate:** `reflect`, `structural-correction`, `prevent-regression`, `instruction-audit`, `harness-eval`.
 
-The bundled Karpathy Guidelines use [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) as a reference. The skill retains the source attribution and MIT license declaration.
+The mode holds 31 individual principles and 21 playbooks. It discovers project-specific context as needed instead of producing a persistent project inventory. The project remains the source of its code, contracts, tests and conventions.
+
+A verification harness can document how to launch, check, drive and observe the actual product, capture evidence and clean up owned resources. Creating one requires authorization. Maintenance distinguishes documentation drift, a harness gap, a product defect and an unavailable prerequisite.
+
+Reflection proposes durable lessons; structural correction addresses demonstrated recurring errors; regression prevention can protect a single confirmed behavior. These capabilities do not authorize changes outside the task. `harness-eval` is optional and compares the same coding agent with and without Engineering First. [Scenarios](evals/scenarios.md) define proposed tests, not measured outcomes.
+
+## Host integration and limitations
+
+The eight delegation roles are contextual briefs in `skills/engineering-first/references/delegation.md`, passed to native subagents when available. No custom agent definitions or adapter installation is required. Delegation depends on the host and its permissions; a sequential fallback is not independent review. No hooks are installed.
+
+Formal verification and `statechart` remain candidates, not supported capabilities; see the [technical assessment](evals/formal-assessment.md). Codex CLI 0.172.0 installed the plugin from a local marketplace, read the installed mode in a diagnostic session and spawned a native Luna subagent in a non-ephemeral session. A separate [paired pilot](evals/pilot.md) did not show the mode file being read, so routing adherence and comparative effectiveness remain unverified. Claude Code behavior is based on documentation, not a local run. Python 3 and PyYAML are required only for the development validator, not for instruction-only skills.
+
+## Credits and license
+
+The principles and workflows draw substantially on Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/main/pstack). Adapted pstack material remains under its [MIT notice](THIRD_PARTY_NOTICES). Each independently installable adapted skill includes the same notice because selective APM installs copy the selected skill directory. The repository's own material is covered by [LICENSE](LICENSE). Earlier agent-stack skills also drew on [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876), [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) and the [Cursor Team Kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit).

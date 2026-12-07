@@ -1,28 +1,14 @@
-# Development guidelines
+# Development
 
-## Project organization
+Skills are in `skills/<name>/SKILL.md`. The explicit mode owns its progressive principles and playbooks so a selective installation can include them. The mode supplies role briefs to native host subagents; there are no host-specific agent copies. No startup hook activates the mode.
 
-- `skills/<name>/SKILL.md` contains each skill's instructions.
-- `skills/<name>/agents/openai.yaml` contains Codex-specific presentation and invocation settings where needed.
-- `.claude-plugin/plugin.json` lists the skills exposed by Claude Code; the Codex plugin discovers the skills directory.
-- `hooks/` and the host manifests contain plugin behavior and metadata.
-
-When adding, removing or renaming a skill, update the Claude manifest, README and any affected references. Keep shared guidance in `AGENTS.md` and Claude-specific guidance in `CLAUDE.md`.
-
-## Validate changes
-
-Run from the repository root:
+Run structural checks with Python 3 and PyYAML:
 
 ```sh
-python3 -m json.tool .claude-plugin/plugin.json >/dev/null
-python3 -m json.tool .claude-plugin/marketplace.json >/dev/null
-python3 -m json.tool .codex-plugin/plugin.json >/dev/null
-python3 -m json.tool .agents/plugins/marketplace.json >/dev/null
-python3 hooks/session_start.py </dev/null | python3 -m json.tool >/dev/null
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
 ```
 
-There is no automated test suite currently. For skill changes, also check the README entries and host-specific metadata.
+The tests verify validation of a copied package outside the checkout and demonstrate that missing routing resources and unwanted hooks fail. These checks do not prove host discovery, activation, delegation, installed APM behavior or an improvement in agent outcomes. The main skill uses Claude’s `disable-model-invocation` extension, which a strict Agent Skills-only validator may reject; its Codex policy is configured separately. Exercise those separately in the relevant host and report exact versions and results.
 
-## Commit messages
-
-Use Conventional Commit prefixes such as `feat`, `fix`, `docs`, `refactor`, `test` and `chore`. Commits do not publish or release this repository.
+When changing a skill, inspect triggers, scope, resource paths and host metadata. Use `harness-eval` for meaningful behavioral experiments and `evals/scenarios.md` for candidate cases. Preserve the pstack license notice for adapted materials. Each independently installable adapted skill carries its MIT notice because selective APM installs copy the skill directory. Do not automatically commit or publish changes.
