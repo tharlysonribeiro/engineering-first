@@ -38,7 +38,7 @@ apm install tharlysonribeiro/engineering-first#master --target agent-skills
 
 APM must already be installed. Git access to the repository is required; authenticate with your Git provider if required. The `agent-skills` target distributes skills. Delegation uses native host subagents and the role briefs bundled with the main skill. Select the `engineering-first` skill when using selective installation; its principles and playbooks are inside its own directory.
 
-A local Codex marketplace installation was exercised in an isolated Codex home. Remote installation, Claude Code and APM installation have not been tested here. See [development](DEVELOPING.md) for checks and limitations.
+Local and remote Codex marketplace installations were exercised in isolated Codex homes. Claude Code and APM installation have not been tested here. See [development](DEVELOPING.md) for checks and limitations.
 
 ## Activate
 
